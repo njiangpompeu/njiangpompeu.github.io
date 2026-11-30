@@ -1,67 +1,71 @@
 <!DOCTYPE html>
-<!-- Aquest es un comentari htlm  destinat a humans. HTLM significa Lenguatge de Marques de hiperText. Hiper
-Text significa que va més enlla del text i que acepta imatges, videos, reconeixement d'imatges, videos, enllaços, gifs, stickers, audios etc...-->
+<!--Aquest és un comentari htlm destinat per humans. HTLM significa Llenguantge de Marques de HiperText. HiperText significa que va
+més enlla del text, imatges, videos, enllaços, gifts, stikerts, audios...etc-->
 
-<html lang="ca">   
-<!--La llengua utilitzada dins del codi és català, si fos espanyol seria "es", anglès "an", alemany "de" francès "fr"-->
-  <head>
-    <!--Tots els html es divideixen en dos parts, geat i body. El geat conté informació per la màquina i el body
-    conté indormació per la persona-->
-  <meta charset="UTF-8">
-    <!--Meta vol dir metainformació, informació sobre de informació, charset vol dir conjunt (set) de caracters 
-    (char) i  és un format qiue permet que surtin lletres com la "ç" o la ñ o els accents i un milió de caràctrs 
-    i emotoicones diferents. UTF significa Unicode Transformation Formats de 8 bits. -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-    <!-- És una metainformació que diu que tot el que veurem en aquesta pàgina s'adaptarà al tamany del dispositiu perquè 
-    widht és l'amplada i devide-width  vol dir que es veura bé en un mòbil, tablet, PC, cinema, etc. Això es diu disseny
-    adaptable o "responsive design"-->
-  <title> Comparem la IA i Google Acadèmic</title>
-    <!-- Title és el títol de la pestanya del navegador-->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<html lang="ca"> 
+<!--La llengua utilitzada dins del codi és el català, si fós "Espanyol" seria "es", Angles "en", Alamany "de", Frances "fr" -->
   
-    <!-- La línia anterior fa que sigui possible crear un menú despegable amb bootstrap i que les linies de la vint-i-vuit a la setanta set 
+<head>
+<!--Tots els HTLM es divideixen en dos parts, "head" i "body". El "head" conté informació per la màquina y el "body" conté informaciö
+  per a la persona-->
+  
+  <meta charset="UTF-8">
+<!--Meta vol dir metainformació, és a dir, informació sobre l'informació. Charset vol dir conjunt (set) de caràcters
+  (charset) i (UTF-8 és un format què permet que surtin lletres com la "ç", la "ñ" o els "accents" i un milió de caràcters i 
+  emoticones diferents. UTF significa Unicode Transormation Format de 8bits)-->
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--És un metainformació que diu que tot el que veurem en aquesta pàgina s'adaptarà automaticament al tamany del dispositiu perquè
+  width és l'amplada i divice-width és l'amplada del dispositiu. Vol dir que es veura bé un mòbil, tablet, PC, cinema ...etc. Això es diu
+  disseny adaptable o "responsive de design"-->
+  
+  <title> Comparem IA i Google Acadèmic</title>
+<!--Title és el títol de la pestanya del navegador -->
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<!--La linia anterior fa que sigui possible crear un menú desplegable amb bootstrap i que de les linies 33 fins la 84 -->
+  
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
-  <!-- Les pàgines que comencem amb cdm content delivery netword són molt important en informatica
-    i en codi perquè fan possible inclou-re en el nostre codi una biblioteca. en aquest cas la biblioteca és 
-    del tipus CSS "Cascade Style Sheet" que significa fulls destils en Cascada. Ho sabem perquè acaba en .CSS.
-    CSS és un llenguatge de programació diferent a HTML. Amb CSS podem canviar l'estil de la web per 
-    exemple: tipus de la lletra, marges, la mida de la lletra, els colors, estil, etc. En canvi, amb HTML 
-    programem només l'esquelet o l'estructura bàsica que uneix tot. Per últim exiteix el  JavaScript
-   que permet el comportament interactiu i els canvis. La siuma de HTML + JavaScript +  CSS permet fer 
-    qaulsevol web. els videojocs tindrem molt JavaScript. Per exemple si nosaltrem feiem una pàgina web
-    seríem l'esquelet seria = HTMÇL, després  CSS seria la nostra roba inclòs la nostra carn i el JavaScript 
-    ens permetria respirar, moure, estudiar ...etc. En una casa el HTML a les bigues i les parets,
-    l'estil seria les pintures de les parets, i el JavaScript seria l'alarma, el timbre, els llums o el rec
-   automàtic. -->
+<!--Les pàgines web que començen amb "CDN" Content Delivery Network són molt importants en informàtica 
+  i en codi perquè fan possible incloure en el nostre codi una biblioteca. En aquest cas la biblioteca és
+  del tipus CSS "Cascade style Sheet"= Fulls D'estils en Cascada. Ho sabem perquè acaba en .CSS.
+  CSS és un llenguatge de programació diferent a HTML. Amb CSS podem canviar l'estil de la web per
+  exemple tipus de lletra, marges, la mida de la lletra, els colors, estil...etc. En canvi, amb HTML
+  programem només l'esquelet o l'estrucura bàsica que uneix tot. Per últim existeix el Javascript
+  que permet el comportament interactiu i els canvis. La suma de HTML + Javascript + CSS permet fer
+  qualsevol web. Els videojocs tindran molt Javascript. Per exemple, si nosaltres fosim una pàgina web 
+  seriem l'esquelet seria = HTML, després CSS seria la nostra roba inclós la nostra carn i el Javascript 
+  ens permetria respirar, moure, estudiar...etc. En una casa seria HTML = les bigues i les parets,
+  l'estil seria les pintures de les parets, i el Javascript seria l'alarma, el timbre, els llums o el rec
+  automàtic-->
+  
+  <style>
+/*L'etiqueta de dalt significa que canviem de llenguatge i ara escrivim en CSS. Ara els comentaris 
+    es posen amb un asterics i una barra inclinada, a diferència dels comentaris del HTML que és 
+    posava menor que signe d'admiració<!-- -->. Si porta asterisc barra es un comentari multilineal i si 
+    porta només dos barres a l'inici es un comentari d'una linea per Javascript.*/
+    /*L'estructura del CSS no té menor que ni major que. Sempre té l'estructura 
+    etiqueta {
+    propietat1: valor1;
+    propietat2: valor2
+    }
+    
+    Exemples: 
+    En el codi HTML jo he escrit un titol: <h1> Estudiem el meló</h1>
+    H1 és una etiqueta de HTML que permet fer títols fer més grans, h2 faria títols més petits fins h6 molt petit.
+    En el codi CSS el que fem es modificar el HTML, si vull modificar el títol h1 he d'escriure:
+    h1{
+    color:pink;
+    font-size:33px;
+    font-family:sans-serif;
+    }
+    Amb això hem aconseguit canviar l'estil del titol, concretament el color ara es rosa, abans era negre,
+    la mida és 33 pixels i el tipus de lletra és sans-serif*/
+   /*Només hi han tres tipus de famílies de lletra: serif, sans-serif i monospace, els tres tipus de lletres utilitzen de forma 
+    diferent i característiques diferents. La paraula Serif es tradueix a vegades com a "Serifa" però, el nom correcte és gràcia i 
+    serien els adornaments que tenen lletres*/ 
 
-    <style>
-    /* L'etiqueta de dalt significa que canviem de llenguatge i ara escrivim en CSS. Ara els comentaris 
-      es posem amb un asteris i una barra inclinada, a difència dels comentaris HTML que és 
-      posem menor que el signe d'admiració -->. Si porta asterisc barra és un comentari multinacional i el 
-      porta només dos barres a l'inici és un comentari d'una línia JavaScript.*/
-      /* L'estructura del CSS no té menor que ni major que. Sempre té l'estructura 
-      etiqueta {
-      Propietat1: valor1;
-      Prpietat2: valor2
-      {
-      
-      Exemples:
-      En el codi HTML. JA he escrit els títols: <h1> Estudiem el meló </h1>
-      h1 és una etiqueta que permet fer titol més grans, h2 faria el títols més petits fins ha molt petits
-      En el codic CSS el que fem es modificar el HTML, si vol modificar el títol  hi he d'escriure 
-      h1¨{
-      color: pink 
-      Font size: 32px;
-      Font family: 100sans-serif
-      }
-      
-      Amb això em aconseguit camviar l'estil del titol, concretament el color ara es rosa, abans era negre, 
-      la mida és 32 pixels i el tipus de lletra es sant-serif*/
-      /* Només hi ha tres tipus de families de lletrrees que es diuen serif, sant-serif i monospace. E>ls tres tipus de lletres de forma
-      diferent i tenen caracteróistiques diferents. La paraula "Serif" tradueix a vegades com "Serifa", però el nom correcte es "gràcia"
-      i serien els adornaments que tenen les lletres */
-   
-      /* 1. Submenús en mode fosc */
+    /* 1. Submenús en mode fosc */
     body[data-bs-theme="dark"] .dropdown-menu {
       background-color: #2c2c2c !important;
       border-color: #444;
@@ -135,17 +139,17 @@ Text significa que va més enlla del text i que acepta imatges, videos, reconeix
           <!-- Projecte 1 -->
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="fa-solid fa-diagram-project me-1"></i> IA vs Google Acadèmic
+              <i class="fa-solid fa-diagram-project me-1"></i> Primer Trimestre
             </a>
             <ul class="dropdown-menu" aria-labelledby="proj1Dropdown">
-              <li><a class="dropdown-item" href="httpshttps://njiangpompeu.github.io/ia"><i class="fa-solid fa-code me-1"></i> Comparem fonts d'informació</a></li>
+              <li><a class="dropdown-item" href="https://jasarepompeu.github.io/ia"><i class="fa-solid fa-code me-1"></i> Comparem fonts d'informació</a></li>
               <li><a class="dropdown-item" href="#"><i class="fa-solid fa-database me-1"></i> Projecte 1.2</a></li>
             </ul>
           </li>
           <!-- Projecte 2 -->
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="fa-solid fa-folder-open me-1"></i> Projecte 2
+              <i class="fa-solid fa-folder-open me-1"></i> Segon trimestre
             </a>
             <ul class="dropdown-menu" aria-labelledby="proj2Dropdown">
               <li><a class="dropdown-item" href="#"><i class="fa-solid fa-chart-line me-1"></i> Projecte 2.1</a></li>
@@ -161,37 +165,37 @@ Text significa que va més enlla del text i que acepta imatges, videos, reconeix
 
   <!-- Contingut -->
   <main class="container py-5">
-    <h1 class="display-5 fw-bold mb-4">Comparació de la IA i Google acadèmic</h1>
-    <p class="lead">  de l'<a href https://agora.xtec.cat/ies-pompeu-fabra-martorell/">Institut Pompeu Fabra</a> de la matèria de digitalització </p>
+    <h1 class="display-5 fw-bold mb-4">Comparació de la IA i Google Acadèmic </h1>
+    <p class="lead"> La IA que utilitzarem és un LLM o model de llenguatge gegant com ChatGPT, Gemini,
+      Claude, Copilot, Grok i Perplexity <a href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/" >Institut Pompeu Fabra</a> de 
+      la matèria de Digitalització</p>
+    
+    <p class="lead"> L'objectiu es tenir un <b>espirit crític i científic</b> en la recerca d'informació de'<a href="https://scholar.google.com/?h1=ca/" > Google Acadèmic</a>
+      amb un model de llenguatge gegant <i> LLM (Large Language Model)/</i> que noi és intel·ligència artificial estreta: Jo estudiaé el meló,
+      concretament si hi ha diferències estadísticament significatives entre les pomes ecològiques i convencionals. És a dir, si té més nutrients beneficiosos
+      com: vitamines, minerals, polifenoides, caratenoides...ets, un meló ecològic o convencional.</p>
 
+       <p class="lead"> He buscat en Google Acadèmic "meló ecològic vs convencional vitamin" i he trobat 
+         diversos articles científics que citaré en format
+         APA/ amb taules i gràfics amb experiments reals</p>
 
-    L'objectiu es tenir </b>espirit crític i científic</b> en la recerca
-    d'informaciñó l'informació de <a href= https://scholar.google.com/?hl=ca/"> Google Acadèmic</a> amb 
-    un model de llenguatge gegant
-    <i> LLM (large Language Model)/</i> que no és
-    intel·ligència artificial general perquè és intel·ligència estreta.
-    Jo estudiaré el meló, concretament si i a diferències estadísticament significatibves entre 
-    els melons ecològics i convencionals. És a dir, si té més nutrients beneficiosos com: vitamines, 
-    minerals, prolifenols, carotenoide...ect, un meló ecològic o convenciona. </p>
-     <p class="lead"> He buscat en Google Acadèmic "cucumis melo L organic vs conventional vitamin" i he trobat diversos
-       articles científics que citaré en format APA7 amb taules i gràfics amb experiments reals</p>
+    <p class="lead"> El primer article què compararé amb una IA té la següent referència APA7. APA7 vol dir Associació Americana de Psicòlegs sèptima edició.
+      És molt important perquè és un sistema per citar articles científics què comença amb els cognoms dels autors i amb l'inicial del nom seguit de l'any
+      de publicació entre parèntesi i a continuació el títol de l'article i el nom de la revista.
+      I per finalitzar el volum de la revista i le pàgina inicial i final.</p>
+     <p class="lead"> Ganji, S. M., Singh, H., y Friedman, M. (2019). Phenolic content and antioxidant activity of extracts of 12 melon (Cucumis melo) peel 
+       powders prepared from commercial melons. Journal of Food Science, 84(7), 1943–1948. https://doi.org/10.1111/1750-3841.14666 
+       
+       Song, S. W., Lehne, P., Le, J. G., Ge, T. D., y Huang, D. F. (2010). Yield, fruit quality and nitrogen uptake of organically and conventionally 
+       grown muskmelon with different inputs of nitrogen, phosphorus, and potassium. Journal of Plant Nutrition, 33(1), 130–141. https://doi.org/10.1080/01904160903394622 
+       
+       Çürük, S., Sermenli, T., Mavi, K., y Evrendilek, F. (2004). Yield and fruit quality of watermelon (Citrullus lanatus (Thumb.) Matsum. & Nakai.) and melon 
+       (Cucumis melo L.) under protected organic and conventional farming systems in a Mediterranean region of Turkey. Biological Agriculture & Horticulture, 22(2), 173–183. 
+       https://doi.org/10.1080/01448765.2004.9754999
+      
 
-     <p class="lead"> El primer article que compararé amb un IA té la seguent referència APA7.
-       APA7 vol dir associació  Americana de Psicòlegs sèptima edició. És molt important perquè és un sistema 
-       de citar articles científics que comença amb els cognoms dels autors i la inicial del nom seguit de 
-       l'any de publicació entre parèntesis i ha continuació el títol de l'article i el nom de l arevista i 
-       per finalitzar el volum de la revista i la pàgina inicial i final</p>
-     <p class="lead"> Ganji, S. M., Singh, H., y Friedman, M. (2019). Phenolic content and antioxidant activity 
-    of extracts of 12 melon (Cucumis melo) peel powders prepared from commercial melons. Journal of Food Science, 84(7), 1943–1948.
-    <p class="lead">Song, S. W., Lehne, P., Le, J. G., Ge, T. D., y Huang, D. F. (2010). Yield, fruit quality and nitrogen uptake of organically and
-    conventionally grown muskmelon with different inputs of nitrogen, phosphorus, and potassium. Journal of Plant Nutrition, 33(1), 130–141. 
-    <p class="lead">Çürük, S., Sermenli, T., Mavi, K., y Evrendilek, F. (2004). Yield and fruit quality of watermelon (Citrullus lanatus (Thumb.) Matsum. & Nakai.) 
-        and melon (Cucumis melo L.) under protected organic and conventional farming systems in a Mediterranean region of Turkey. Biological Agriculture & Horticulture, 22(2), 173–183. 
-   </ul>
-  <p class="lead">Aquesta és una plantilla  web amb menú despegable, icones Font Awesome, mode clar i fosc, i disseny responsiu per mòbil i ordinador utilitzant Bootstrap 5.3.8. Aquest és el punt de partida per editar tot i fer projectes amb el professor Francesc Pérez.</p>
-  </main>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-<script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
     // Mode clar/fosc amb canvi d'icona
     const themeToggle = document.getElementById('themeToggle');
     const themeIcon = themeToggle.querySelector('i');
