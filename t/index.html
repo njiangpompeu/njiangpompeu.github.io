@@ -173,11 +173,11 @@ window.MathJax = {
       <strong>mitjana</strong>, <strong>desviació estàndard (SD)</strong> i <strong>mida de mostra (n)</strong>
       per a cada grup. Pots veure les dades de l'article en la següent captura de pantalla:
 
-      <p>La taula anterior prové de l'article científic que citem en estil APA7 que és molt utilitzat 
-      en educació i psicologia perquè va ser creat per l'Associació 
+      <p>La taula anterior prové de l'article científic que citem en estil APA7 que és molt utilitzat
+      en educació i psicologia perquè va ser creat per l'Associació
       Americana de Psicòlegs, en la seva setena edició. En enginyeria s'utilitza l'estil de
-      cites IEEE que és de l'Institut d'Enginyers Elèctrics i Electrònics. 
-      Publicar en una revista d'aquestes pot suposar uns 3.000$, hi ha algunes revistes gratuïtes 
+      cites IEEE que és de l'Institut d'Enginyers Elèctrics i Electrònics.
+      Publicar en una revista d'aquestes pot suposar uns 3.000$, hi ha algunes revistes gratuïtes
       i algunes revistes híbrides que pots decidir pagar o no pagar. Si pagues tothom té accés a la
       revista o al teu article concret, i si no ho fas les persones han de pagar per veure'l.</p>
 
@@ -217,25 +217,55 @@ window.MathJax = {
         </tbody>
       </table>
     </div>
-<h2>2. Càlcul del test t de Welch</h2>
+
+    <h2>2. Càlcul del test t de Welch</h2>
 
     <div class="calc">
-      <div class="et">Estadístic t</div>
+      <div class="et">Estadístic t de Welch</div>
       \[
-        t = \frac{9{,}80 - 8{,}90}{\sqrt{\dfrac{1{,}44}{12} + \dfrac{1{,}21}{12}}}
-          = \frac{0{,}90}{\sqrt{0{,}1200 + 0{,}1008}}
-          = \frac{0{,}90}{0{,}4700} \approx 1{,}915
+      t =
+      \frac{\bar{x}_A-\bar{x}_B}
+           {\sqrt{\dfrac{s_A^2}{n_A}+\dfrac{s_B^2}{n_B}}}
+      =
+      \frac{0{,}90-1{,}42}
+           {\sqrt{\dfrac{0{,}11^2}{3}+\dfrac{0{,}18^2}{3}}}
+      =
+      \frac{-0{,}52}
+           {\sqrt{0{,}004033+0{,}010800}}
+      =
+      \frac{-0{,}52}{0{,}121800}
+      \approx -4{,}269
       \]
     </div>
 
     <div class="calc">
       <div class="et">Graus de llibertat de Welch</div>
       \[
-        df = \frac{(0{,}1200 + 0{,}1008)^2}{\dfrac{0{,}1200^2}{11} + \dfrac{0{,}1008^2}{11}}
-           = \frac{0{,}2208^2}{0{,}001309 + 0{,}000924}
-           \approx 21{,}8 \;\to\; 21
+      df =
+      \frac{
+        \left(\dfrac{s_A^2}{n_A}+\dfrac{s_B^2}{n_B}\right)^2
+      }{
+        \dfrac{\left(\dfrac{s_A^2}{n_A}\right)^2}{n_A-1}
+        +
+        \dfrac{\left(\dfrac{s_B^2}{n_B}\right)^2}{n_B-1}
+      }
+      =
+      \frac{
+        (0{,}004033+0{,}010800)^2
+      }{
+        \dfrac{0{,}004033^2}{2}
+        +
+        \dfrac{0{,}010800^2}{2}
+      }
+      =
+      \frac{0{,}000220015}
+           {0{,}000008132+0{,}000058320}
+      \approx
+      3{,}31
+      \approx 3
       \]
     </div>
+
     <h2>3. Comparació amb la taula t (α = 0,05)</h2>
 
     <div class="taula-wrap">
@@ -252,13 +282,13 @@ window.MathJax = {
           <tr class="bil">
             <td><strong>Bilateral</strong><br><span style="font-size:.8rem">(α/2 = 0,025, df = 3)</span></td>
             <td>3,182</td>
-            <td>\(4{,}269 > 3{,}182\)</td>
+            <td>\(4{,}269 &gt; 3{,}182\)</td>
             <td class="ok">✅ Rebutgem H₀</td>
           </tr>
           <tr class="uni">
             <td><strong>Unilateral</strong><br><span style="font-size:.8rem">(α = 0,05, df = 3)</span></td>
             <td>2,353</td>
-            <td>\(4{,}269 > 2{,}353\)</td>
+            <td>\(4{,}269 &gt; 2{,}353\)</td>
             <td class="ok">✅ Rebutgem H₀</td>
           </tr>
         </tbody>
@@ -284,7 +314,7 @@ window.MathJax = {
         <h4>Conclusió unilateral</h4>
         <p>
           Si <strong>abans de veure les dades</strong> haguéssim formulat la hipòtesi direccional
-          \(H_1: \mu_{conv} > \mu_{eco}\) (plantejant que el meló convencional té un contingut més alt),
+          \(H_1: \mu_{conv} &gt; \mu_{eco}\) (plantejant que el meló convencional té un contingut més alt),
           amb un contrast <strong>unilateral</strong> (\(\alpha = 0{,}05\)),
           \(t = 4{,}269\) <strong>també supera</strong> clarament el valor crític \(t_{0{,}05}(3) = 2{,}353\).
         </p>
@@ -298,8 +328,9 @@ window.MathJax = {
     <h2>5. Lliçó didàctica</h2>
 
     <div class="box avís">
-      <strong>⚠️ El mateix conjunt de dades pot donar conclusions oposades segons el tipus de contrast, tot i 
-        que aquí coincideixen!</strong>      <ul style="margin:.5rem 0 0">
+      <strong>⚠️ El mateix conjunt de dades pot donar conclusions oposades segons el tipus de contrast, tot i
+        que aquí coincideixen!</strong>
+      <ul style="margin:.5rem 0 0">
         <li><strong>Bilateral</strong> → més conservador, més difícil rebutjar H₀.</li>
         <li><strong>Unilateral</strong> → més potent, però <strong>només vàlid si la direcció s'havia decidit abans de mirar les dades</strong>.</li>
         <li>Triar unilateral <em>després</em> de veure que el bilateral no és significatiu és <strong>mala praxi</strong> (infla el risc d'error tipus I).</li>
