@@ -1,152 +1,83 @@
 <!DOCTYPE html>
-<!--Aquest és un comentari htlm destinat per humans. HTLM significa Llenguantge de Marques de HiperText. HiperText significa que va
-més enlla del text, imatges, videos, enllaços, gifts, stikerts, audios...etc-->
-
-<html lang="ca"> 
-<!--La llengua utilitzada dins del codi és el català, si fós "Espanyol" seria "es", Angles "en", Alamany "de", Frances "fr" -->
-  
+<html lang="ca">
 <head>
-<!--Tots els HTLM es divideixen en dos parts, "head" i "body". El "head" conté informació per la màquina y el "body" conté informaciö
-  per a la persona-->
-  
   <meta charset="UTF-8">
-<!--Meta vol dir metainformació, és a dir, informació sobre l'informació. Charset vol dir conjunt (set) de caràcters
-  (charset) i (UTF-8 és un format què permet que surtin lletres com la "ç", la "ñ" o els "accents" i un milió de caràcters i 
-  emoticones diferents. UTF significa Unicode Transormation Format de 8bits)-->
-  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!--És un metainformació que diu que tot el que veurem en aquesta pàgina s'adaptarà automaticament al tamany del dispositiu perquè
-  width és l'amplada i divice-width és l'amplada del dispositiu. Vol dir que es veura bé un mòbil, tablet, PC, cinema ...etc. Això es diu
-  disseny adaptable o "responsive de design"-->
-  
-  <title> Comparem IA i Google Acadèmic</title>
-<!--Title és el títol de la pestanya del navegador -->
-  
+  <title>Comparem IA i Google Acadèmic</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-<!--La linia anterior fa que sigui possible crear un menú desplegable amb bootstrap i que de les linies 33 fins la 84 -->
-  
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
-<!--Les pàgines web que començen amb "CDN" Content Delivery Network són molt importants en informàtica 
-  i en codi perquè fan possible incloure en el nostre codi una biblioteca. En aquest cas la biblioteca és
-  del tipus CSS "Cascade style Sheet"= Fulls D'estils en Cascada. Ho sabem perquè acaba en .CSS.
-  CSS és un llenguatge de programació diferent a HTML. Amb CSS podem canviar l'estil de la web per
-  exemple tipus de lletra, marges, la mida de la lletra, els colors, estil...etc. En canvi, amb HTML
-  programem només l'esquelet o l'estrucura bàsica que uneix tot. Per últim existeix el Javascript
-  que permet el comportament interactiu i els canvis. La suma de HTML + Javascript + CSS permet fer
-  qualsevol web. Els videojocs tindran molt Javascript. Per exemple, si nosaltres fosim una pàgina web 
-  seriem l'esquelet seria = HTML, després CSS seria la nostra roba inclós la nostra carn i el Javascript 
-  ens permetria respirar, moure, estudiar...etc. En una casa seria HTML = les bigues i les parets,
-  l'estil seria les pintures de les parets, i el Javascript seria l'alarma, el timbre, els llums o el rec
-  automàtic-->
-  
   <style>
-/*L'etiqueta de dalt significa que canviem de llenguatge i ara escrivim en CSS. Ara els comentaris 
-    es posen amb un asterics i una barra inclinada, a diferència dels comentaris del HTML que és 
-    posava menor que signe d'admiració<!-- -->. Si porta asterisc barra es un comentari multilineal i si 
-    porta només dos barres a l'inici es un comentari d'una linea per Javascript.*/
-    /*L'estructura del CSS no té menor que ni major que. Sempre té l'estructura 
-    etiqueta {
-    propietat1: valor1;
-    propietat2: valor2
-    }
-    
-    Exemples: 
-    En el codi HTML jo he escrit un titol: <h1> Estudiem el meló</h1>
-    H1 és una etiqueta de HTML que permet fer títols fer més grans, h2 faria títols més petits fins h6 molt petit.
-    En el codi CSS el que fem es modificar el HTML, si vull modificar el títol h1 he d'escriure:
-    h1{
-    color:pink;
-    font-size:33px;
-    font-family:sans-serif;
-    }
-    Amb això hem aconseguit canviar l'estil del titol, concretament el color ara es rosa, abans era negre,
-    la mida és 33 pixels i el tipus de lletra és sans-serif*/
-   /*Només hi han tres tipus de famílies de lletra: serif, sans-serif i monospace, els tres tipus de lletres utilitzen de forma 
-    diferent i característiques diferents. La paraula Serif es tradueix a vegades com a "Serifa" però, el nom correcte és gràcia i 
-    serien els adornaments que tenen lletres*/ 
-
-    /* 1. Submenús en mode fosc */
     body[data-bs-theme="dark"] .dropdown-menu {
-      background-color: #2c2c2c !important;
+      background-color: #2c2c2c;
       border-color: #444;
     }
     body[data-bs-theme="dark"] .dropdown-item {
-      color: #f8f9fa !important;
+      color: #f8f9fa;
     }
     body[data-bs-theme="dark"] .dropdown-item:hover,
     body[data-bs-theme="dark"] .dropdown-item:focus {
-      background-color: #3c3c3c !important;
-      color: #ffffff !important;
+      background-color: #3c3c3c;
+      color: #fff;
     }
-
-    /* 2. Botó mode fosc/clar només icona */
     #themeToggle {
       border: none;
       background: transparent;
-      font-size: 1.3rem;
       color: inherit;
+      font-size: 1.3rem;
     }
-
-    /* 3. Hamburguesa blanca en mode fosc */
-    .navbar-toggler {
-      border: none;
-    }
-    .navbar-toggler-icon {
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280,0,0,0.7%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-    }
-    body[data-bs-theme="dark"] .navbar-toggler-icon {
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-    }
-
-    /* 4. Logo circular i adaptatiu */
+    .navbar-toggler { border: none; }
     .logo {
       width: 40px;
       height: 40px;
       object-fit: cover;
     }
+    .info-card {
+      height: 100%;
+      overflow: hidden;
+      border: 1px solid rgba(13, 110, 253, .15);
+      border-radius: .75rem;
+      background-color: var(--bs-tertiary-bg);
+    }
+    .info-card-title {
+      margin: 0;
+      padding: .9rem 1.25rem;
+      background-color: #d9efff;
+      color: #173b57;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .info-card-body { padding: 1.25rem; }
     @media (max-width: 576px) {
-      .logo {
-        width: 30px;
-        height: 30px;
-      }
+      .logo { width: 30px; height: 30px; }
     }
     @media (min-width: 992px) {
-      .logo {
-        width: 50px;
-        height: 50px;
-      }
+      .logo { width: 50px; height: 50px; }
     }
   </style>
 </head>
 <body data-bs-theme="light">
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-light shadow sticky-top">
+  <nav class="navbar navbar-expand-lg navbar-light shadow sticky-top bg-body">
     <div class="container-fluid">
-      <!-- 5. Logo i text -->
-   <a class="navbar-brand d-flex align-items-center" href="https://njiangpompeu.github.io/">
-  <img src="logo.png" alt="Logo" class="logo rounded-circle me-2">
-  <span class="fw-bold">Web de Ningning</span>
-</a>
+      <a class="navbar-brand d-flex align-items-center" href="https://njiangpompeu.github.io/">
+        <img src="logo.png" alt="Logo" class="logo rounded-circle me-2">
+        <span class="fw-bold">Web de Ningning</span>
+      </a>
 
-      <!-- Botó menú mòbil -->
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Obre el menú">
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <!-- Menú -->
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <!-- Projecte 1 -->
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               <i class="fa-solid fa-diagram-project me-1"></i> Primer Trimestre
             </a>
             <ul class="dropdown-menu" aria-labelledby="proj1Dropdown">
-  <li><a class="dropdown-item" href="https://njiangpompeu.github.io/ia"><i class="fa-solid fa-code me-1"></i> Comparem fonts d'informació</a></li>
-<li><a class="dropdown-item" href="https://njiangpompeu.github.io/t/"><i class="fa-solid fa-database me-1"></i> Analitzem amb la t de Student</a></li>
-</ul>
+              <li><a class="dropdown-item" href="https://njiangpompeu.github.io/ia"><i class="fa-solid fa-code me-1"></i> Comparem fonts d'informació</a></li>
+              <li><a class="dropdown-item" href="https://njiangpompeu.github.io/t/"><i class="fa-solid fa-database me-1"></i> Analitzem amb la t de Student</a></li>
+            </ul>
           </li>
-          <!-- Projecte 2 -->
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               <i class="fa-solid fa-folder-open me-1"></i> Segon trimestre
@@ -157,66 +88,76 @@ més enlla del text, imatges, videos, enllaços, gifts, stikerts, audios...etc--
             </ul>
           </li>
         </ul>
-        <!-- Botó mode clar/fosc -->
-        <button id="themeToggle" class="ms-2"><i class="fa-solid fa-moon"></i></button>
+        <button id="themeToggle" class="ms-2" type="button" aria-label="Canvia el tema">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
       </div>
     </div>
   </nav>
 
-  <!-- Contingut -->
   <main class="container py-5">
-    <h1 class="display-5 fw-bold mb-4">Comparació de la IA i Google Acadèmic </h1>
+    <h1 class="display-5 fw-bold mb-4">Comparació de la IA i Google Acadèmic</h1>
 
-  <p class="lead">L’objectiu d’aquest treball és saber buscar informació: la recerca d’informació a Google general no és fiable perquè qualsevol 
-    persona pot escriure una pàgina web.</p>
+    <p class="lead mb-4">L’objectiu d’aquest treball és aprendre a buscar informació. La recerca a Google general no sempre és fiable, perquè qualsevol persona pot escriure una pàgina web.</p>
 
-    
-    <p class="lead"> L'objectiu es tenir un <b>espirit crític i científic</b> en la recerca d'informació de<a href="https://scholar.google.com/?h1=ca/" > 
-      Google Acadèmic</a> amb un model de llenguatge gegant <i> LLM (Large Language Model)</i> que no és intel·ligència artificial estreta.</p>
- 
-    <p class="lead"> La IA que utilitzarem és un LLM o model de llenguatge gegant,
-      com ara ChatGPT, Gemini, Claude, Copilot, Grok i Perplexity.
-      La font d'informació veraç serà
-      <a href="https://scholar.google.com/?hl=ca">Google Acadèmic</a>.</p>
-  
-    <p class="lead">Jo estudiaré el meló,  concretament si hi ha diferències estadísticament significatives entre els melons ecològics i convencionals. 
-    És a dir, si té més nutrients beneficiosos com: vitamines, minerals, polifenoides, caratenoides...etc </p>
+    <section class="info-card mb-4" aria-labelledby="objectiu-title">
+      <h2 class="info-card-title" id="objectiu-title">Objectiu i eines de recerca</h2>
+      <div class="info-card-body">
+        <p class="mb-3">L’objectiu és tenir un <strong>esperit crític i científic</strong> en la recerca d’informació a <a href="https://scholar.google.com/?hl=ca">Google Acadèmic</a> amb un model de llenguatge gegant, <em>LLM (Large Language Model)</em>, que no és intel·ligència artificial estreta.</p>
+        <p class="mb-0">La IA que utilitzarem és un LLM o model de llenguatge gegant, com ara ChatGPT, Gemini, Claude, Copilot, Grok i Perplexity. La font d’informació veraç serà <a href="https://scholar.google.com/?hl=ca">Google Acadèmic</a>.</p>
+      </div>
+    </section>
 
-       <p class="lead"> En el meu cas he buscat en Google Acadèmic "meló ecològic vs convencional vitamin" i he trobat 
-         diversos articles científics que citaré en format
-         APA7 amb taules i gràfics amb experiments reals</p>
+    <section class="mb-4" aria-label="Tema d'estudi i cerca">
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <article class="info-card">
+            <h2 class="info-card-title">Què estudiaré?</h2>
+            <div class="info-card-body">
+              <p class="mb-0">Jo estudiaré el meló, concretament si hi ha diferències estadísticament significatives entre els melons ecològics i els convencionals. És a dir, si tenen més nutrients beneficiosos, com ara vitamines, minerals, polifenols i carotenoides.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6">
+          <article class="info-card">
+            <h2 class="info-card-title">Com ho he buscat?</h2>
+            <div class="info-card-body">
+              <p class="mb-0">He buscat a Google Acadèmic <q>meló ecològic vs convencional vitamin</q> i he trobat diversos articles científics. Els citaré en format APA 7 i els analitzaré amb taules i gràfics basats en experiments reals.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <p class="lead"> El primer article què compararé amb una IA té la següent referència APA7. APA7 vol dir Associació Americana de Psicòlegs sèptima edició.
-      És molt important perquè és un sistema per citar articles científics què comença amb els cognoms dels autors i amb l'inicial del nom seguit de l'any
-      de publicació entre parèntesi i a continuació el títol de l'article i el nom de la revista.
-      I per finalitzar el volum de la revista i le pàgina inicial i final.</p>
-     <p class="lead"> Ganji, S. M., Singh, H., y Friedman, M. (2019). Phenolic content and antioxidant activity of extracts of 12 melon (Cucumis melo) peel 
-       powders prepared from commercial melons. <i> Journal of Food Science, 84(7), 1943–1948. https://doi.org/10.1111/1750-3841.14666 </i> </p>
-       
-      <p class="lead">Song, S. W., Lehne, P., Le, J. G., Ge, T. D., y Huang, D. F. (2010). Yield, fruit quality and nitrogen uptake of organically and conventionally 
-       grown muskmelon with different inputs of nitrogen, phosphorus, and potassium. <i>Journal of Plant Nutrition, 33(1), 130–141. https://doi.org/10.1080/01904160903394622  </i> </p>
-       
-      <p class="lead"> Çürük, S., Sermenli, T., Mavi, K., y Evrendilek, F. (2004). Yield and fruit quality of watermelon (Citrullus lanatus (Thumb.) Matsum. & Nakai.) and melon 
-       (Cucumis melo L.) under protected organic and conventional farming systems in a Mediterranean region of Turkey. <i>Biological Agriculture & Horticulture, 22(2), 173–183. 
-       https://doi.org/10.1080/01448765.2004.9754999  </i> </p>
-      
+    <section class="info-card mb-4" aria-labelledby="apa-title">
+      <h2 class="info-card-title" id="apa-title">Què és el format APA 7?</h2>
+      <div class="info-card-body">
+        <p class="mb-0">El primer article que compararé amb una IA té la referència següent en format APA 7. APA 7 vol dir Associació Americana de Psicologia, setena edició. És un sistema per citar articles científics: comença amb els cognoms dels autors i la inicial del nom, seguits de l’any de publicació entre parèntesis; a continuació s’indiquen el títol de l’article i el nom de la revista. Per finalitzar, s’hi afegeixen el volum de la revista i les pàgines inicial i final.</p>
+      </div>
+    </section>
+
+    <section class="info-card" aria-labelledby="referencies-title">
+      <h2 class="info-card-title" id="referencies-title">Articles científics consultats</h2>
+      <div class="info-card-body">
+        <ol class="mb-0">
+          <li class="mb-3">Ganji, S. M., Singh, H., &amp; Friedman, M. (2019). Phenolic content and antioxidant activity of extracts of 12 melon (<em>Cucumis melo</em>) peel powders prepared from commercial melons. <em>Journal of Food Science, 84</em>(7), 1943–1948. <a href="https://doi.org/10.1111/1750-3841.14666">https://doi.org/10.1111/1750-3841.14666</a></li>
+          <li class="mb-3">Song, S. W., Lehne, P., Le, J. G., Ge, T. D., &amp; Huang, D. F. (2010). Yield, fruit quality and nitrogen uptake of organically and conventionally grown muskmelon with different inputs of nitrogen, phosphorus, and potassium. <em>Journal of Plant Nutrition, 33</em>(1), 130–141. <a href="https://doi.org/10.1080/01904160903394622">https://doi.org/10.1080/01904160903394622</a></li>
+          <li>Çürük, S., Sermenli, T., Mavi, K., &amp; Evrendilek, F. (2004). Yield and fruit quality of watermelon (<em>Citrullus lanatus</em> (Thumb.) Matsum. &amp; Nakai.) and melon (<em>Cucumis melo</em> L.) under protected organic and conventional farming systems in a Mediterranean region of Turkey. <em>Biological Agriculture &amp; Horticulture, 22</em>(2), 173–183. <a href="https://doi.org/10.1080/01448765.2004.9754999">https://doi.org/10.1080/01448765.2004.9754999</a></li>
+        </ol>
+      </div>
+    </section>
+  </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // Mode clar/fosc amb canvi d'icona
     const themeToggle = document.getElementById('themeToggle');
     const themeIcon = themeToggle.querySelector('i');
 
     themeToggle.addEventListener('click', () => {
-      if (document.body.getAttribute('data-bs-theme') === 'dark') {
-        document.body.setAttribute('data-bs-theme', 'light');
-        themeIcon.classList.remove('fa-sun');
-        themeIcon.classList.add('fa-moon');
-      } else {
-        document.body.setAttribute('data-bs-theme', 'dark');
-        themeIcon.classList.remove('fa-moon');
-        themeIcon.classList.add('fa-sun');
-      }
+      const isDark = document.body.getAttribute('data-bs-theme') === 'dark';
+      document.body.setAttribute('data-bs-theme', isDark ? 'light' : 'dark');
+      themeIcon.classList.toggle('fa-moon', isDark);
+      themeIcon.classList.toggle('fa-sun', !isDark);
     });
   </script>
 </body>
