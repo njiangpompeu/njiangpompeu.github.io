@@ -226,7 +226,7 @@ window.MathJax = {
   <div class="et">Graus de llibertat de Welch</div>
   \[
     df = \frac{(0{,}0108+ 0{,}0040)^2}{\dfrac{0{,}0108^2}{2} + \dfrac{0{,}0040^2}{2}}
-       = \frac{0{,}2208^2}{0{,}001309 + 0{,}000008}
+       = \frac{0{,}0148^2}{0{,}000058  + 0{,}000008}
        \approx 3{,}31 \;\to\; 3
   \]
 </div>
@@ -246,15 +246,15 @@ window.MathJax = {
     </thead>
     <tbody>
       <tr class="bil">
-        <td><strong>Bilateral</strong><br><span style="font-size:.8rem">(α/2 = 0,025, df = 21)</span></td>
-        <td>2,080</td>
-        <td>\(1{,}915 < 2{,}080\)</td>
-        <td class="no">❌ No rebutgem H₀</td>
+         <td><strong>Bilateral</strong><br><span style="font-size:.8rem">(α/2 = 0,025, df = 3)</span></td>
+        <td>3,182</td>
+        <td>\(4{,}269 > 3{,}182\)</td>
+        <td class="no">✅ Rebutgem H₀</td>
       </tr>
       <tr class="uni">
-        <td><strong>Unilateral</strong><br><span style="font-size:.8rem">(α = 0,05, df = 21)</span></td>
-        <td>1,721</td>
-        <td>\(1{,}915 > 1{,}721\)</td>
+       <td><strong>Unilateral</strong><br><span style="font-size:.8rem">(α = 0,05, df = 3)</span></td>
+        <td>2,353</td>
+        <td>\(4{,}269 > 2{,}353\)</td>
         <td class="ok">✅ Rebutgem H₀</td>
       </tr>
     </tbody>
@@ -262,32 +262,15 @@ window.MathJax = {
 </div>
 
 <!-- ============================================================ -->
-<h2>4. Conclusions</h2>
-
-<div class="dues-cols">
-  <div class="bil">
-    <h4>Conclusió bilateral</h4>
-    <p>
-      Amb un contrast <strong>bilateral</strong> (α = 0,05), \(t = 1{,}915\)
-      <strong>no supera</strong> el valor crític \(t_{0{,}025}(21) = 2{,}080\).
-    </p>
-    <p>
-      Per tant, <strong>no hi ha evidència suficient</strong> per afirmar que el contingut de licopè
-      difereixi entre tomàquets ecològics i convencionals. La diferència observada
-      (0,90 mg/100 g) podria ser deguda a l'atzar mostral.
-    </p>
-  </div>
-  <div class="uni">
-    <h4>Conclusió unilateral</h4>
+       <h4>Conclusió unilateral</h4>
     <p>
       Si <strong>abans de veure les dades</strong> haguéssim formulat la hipòtesi direccional
-      \(H_1: \mu_{eco} > \mu_{conv}\) (per exemple, perquè estudis previs suggereixen que l'estrès
-      de la planta afavoreix la síntesi de licopè), amb un contrast <strong>unilateral</strong> (α = 0,05),
-      \(t = 1{,}915\) <strong>sí supera</strong> el valor crític \(t_{0{,}05}(21) = 1{,}721\).
+      \(H_1: \mu_{conv} > \mu_{eco}\) (plantejant que el meló convencional té un contingut més alt), amb un contrast <strong>unilateral</strong> (\(\alpha = 0{,}05\)),
+      \(t = 4{,}269\) <strong>també supera</strong> clarament el valor crític \(t_{0{,}05}(3) = 2{,}353\).
     </p>
     <p>
-      Conclouríem que el tomàquet ecològic té <strong>significativament més licopè</strong>
-      que el convencional.
+      Conclouríem igualment que el meló cantalup convencional té <strong>significativament més compostos fenòlics totals</strong>
+      que l'ecològic.
     </p>
   </div>
 </div>
@@ -296,19 +279,18 @@ window.MathJax = {
 <h2>5. Lliçó didàctica</h2>
 
 <div class="box avís">
-  <strong>⚠️ El mateix conjunt de dades pot donar conclusions oposades segons el tipus de contrast!</strong>
+  <strong>⚠️ La diferència entre el contrast bilateral i l'unilateral segons la força de les dades:</strong>
   <ul style="margin:.5rem 0 0">
-    <li><strong>Bilateral</strong> → més conservador, més difícil rebutjar H₀.</li>
-    <li><strong>Unilateral</strong> → més potent, però <strong>només vàlid si la direcció s'havia decidit abans de mirar les dades</strong>.</li>
-    <li>Triar unilateral <em>després</em> de veure que el bilateral no és significatiu és <strong>mala praxi</strong> (infla el risc d'error tipus I).</li>
+    <li><strong>Bilateral</strong> → més conservador, reparteix \(\alpha\) entre les dues cues i exigeix un valor crític més alt (\(3{,}182\)).</li>
+    <li><strong>Unilateral</strong> → més potent (\(2{,}353\)), però <strong>només és vàlid si la direcció s'havia decidit abans de mirar les dades</strong>; triar-lo <em>després</em> és mala praxi.</li>
+    <li>En el nostre estudi del meló, com que la diferència és molt marcada (\(t = 4{,}269\)), <strong>tots dos contrastos porten a rebutjar \(H_0\)</strong>.</li>
   </ul>
 </div>
 
 <div class="box result">
-  <strong>Resum en una línia:</strong> Amb les mateixes dades (\(t = 1{,}915\), df = 21):
-  bilateral → <strong>no significatiu</strong>; unilateral → <strong>significatiu</strong>.
-  La diferència és que el bilateral reparteix α entre les dues cues i exigeix un \(t\)
-  més gran per rebutjar-ho.
+  <strong>Resum en una línia:</strong> Amb les nostres dades del meló (\(t = 4{,}269\), df = 3):
+  bilateral (\(4{,}269 > 3{,}182\)) → <strong>significatiu</strong>; unilateral (\(4{,}269 > 2{,}353\)) → <strong>significatiu</strong>.
+  En tots dos casos es rebutja \(H_0\).
 </div>
 
 </body>
