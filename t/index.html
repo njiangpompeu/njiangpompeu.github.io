@@ -1,303 +1,239 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estudi del meló ecològic i convencional</title>
-
-<script>
-window.MathJax = {
-  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
-  svg: { fontCache: 'global' }
-};
-</script>
-<script id="MathJax-script" async
-  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-
-<style>
-  :root {
-    --verd: #2e7d32;
-    --verd-fosc: #1b5e20;
-    --verd-clar: #e8f5e9;
-    --groc: #fff8e1;
-    --taronja: #ef6c00;
-    --blau: #1565c0;
-    --blau-clar: #e3f2fd;
-    --vermell: #c62828;
-    --vermell-clar: #ffebee;
-    --gris: #f5f5f5;
-    --text: #1a1a1a;
-  }
-  * { box-sizing: border-box; }
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    max-width: 1000px;
-    margin: 1.5rem auto;
-    padding: 0 1rem;
-    line-height: 1.65;
-    color: var(--text);
-    background: #fafafa;
-  }
-  h1 { color: var(--verd-fosc); border-bottom: 3px solid var(--verd); padding-bottom: .3rem; font-size: 1.4rem; }
-  h2 { color: var(--verd); margin-top: 1.8rem; font-size: 1.15rem; border-left: 4px solid var(--verd); padding-left: .6rem; }
-  h3 { color: var(--verd-fosc); font-size: 1.02rem; margin-top: 1.2rem; }
-
-  .box {
-    background: #fff;
-    border-left: 5px solid var(--verd);
-    padding: 1rem 1.2rem;
-    margin: 1rem 0;
-    border-radius: 0 8px 8px 0;
-    box-shadow: 0 1px 4px rgba(0,0,0,.08);
-  }
-  .box.nota { background: var(--groc); border-left-color: var(--taronja); font-size: .93rem; }
-  .box.result { background: var(--verd-clar); border-left-color: var(--verd-fosc); font-weight: 600; }
-  .box.avís { background: var(--vermell-clar); border-left-color: var(--vermell); }
-  .box.info { background: var(--blau-clar); border-left-color: var(--blau); }
-
-  /* Taula resum */
-  .taula-wrap {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    border-radius: 8px;
-    box-shadow: 0 1px 4px rgba(0,0,0,.08);
-    background: #fff;
-    margin: 1rem 0;
-  }
-  table.resum {
-    border-collapse: collapse;
-    width: 100%;
-    min-width: 520px;
-    font-size: .92rem;
-  }
-  table.resum th,
-  table.resum td {
-    border: 1px solid #c8e6c9;
-    padding: .5rem .6rem;
-    text-align: center;
-    white-space: nowrap;
-  }
-  table.resum thead th {
-    background: var(--verd);
-    color: #fff;
-    font-size: .9rem;
-  }
-  table.resum tbody tr:nth-child(even) { background: var(--gris); }
-  table.resum tbody tr:hover { background: var(--verd-clar); }
-
-  /* Taula comparació bilateral vs unilateral */
-  table.comparacio {
-    border-collapse: collapse;
-    width: 100%;
-    min-width: 540px;
-    font-size: .92rem;
-  }
-  table.comparacio th,
-  table.comparacio td {
-    border: 1px solid #c8e6c9;
-    padding: .5rem .6rem;
-    text-align: center;
-  }
-  table.comparacio thead th {
-    background: #37474f;
-    color: #fff;
-    font-size: .9rem;
-  }
-  table.comparacio tbody tr.bil td:first-child { border-left: 4px solid var(--blau); }
-  table.comparacio tbody tr.uni td:first-child { border-left: 4px solid var(--vermell); }
-  table.comparacio tbody tr.bil { background: #e3f2fd; }
-  table.comparacio tbody tr.uni { background: #ffebee; }
-  .ok { color: #2e7d32; font-weight: 700; }
-  .no { color: #c62828; font-weight: 700; }
-
-  /* Passos càlcul */
-  .calc {
-    background: #fff;
-    border: 1px solid #c8e6c9;
-    border-radius: 8px;
-    padding: .8rem 1rem;
-    margin: .8rem 0;
-    overflow-x: auto;
-  }
-  .calc .et {
-    font-size: .8rem;
-    text-transform: uppercase;
-    letter-spacing: .5px;
-    color: #666;
-    font-weight: 700;
-    margin-bottom: .3rem;
-  }
-
-  /* Dues columnes conclusions */
-  .dues-cols {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin: 1rem 0;
-  }
-  .dues-cols > div {
-    background: #fff;
-    border-radius: 8px;
-    padding: 1rem;
-    box-shadow: 0 1px 4px rgba(0,0,0,.08);
-  }
-  .dues-cols .bil { border-top: 4px solid var(--blau); }
-  .dues-cols .uni { border-top: 4px solid var(--vermell); }
-  .dues-cols h4 { margin: 0 0 .5rem; font-size: 1rem; }
-  .dues-cols .bil h4 { color: var(--blau); }
-  .dues-cols .uni h4 { color: var(--vermell); }
-  @media (max-width: 640px) { .dues-cols { grid-template-columns: 1fr; } }
-
-  @media (max-width: 600px) {
-    body { font-size: 15px; padding: 0 .6rem; }
-    h1 { font-size: 1.15rem; }
-    table.resum, table.comparacio { font-size: .82rem; min-width: 460px; }
-    table.resum th, table.resum td,
-    table.comparacio th, table.comparacio td { padding: .35rem .35rem; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estudi del meló ecològic i convencional</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    body { background: #f2f8fc; }
+    .logo { width: 40px; height: 40px; object-fit: cover; }
+    .info-card {
+      height: 100%;
+      overflow: hidden;
+      border: 1px solid rgba(13, 110, 253, .15);
+      border-radius: .75rem;
+      background-color: var(--bs-tertiary-bg);
+      box-shadow: 0 .125rem .35rem rgba(20, 65, 100, .07);
+    }
+    .info-card-title {
+      margin: 0;
+      padding: .9rem 1.25rem;
+      background-color: #d9efff;
+      color: #173b57;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .info-card-body { padding: 1.25rem; }
+    .data-table th { background: #d9efff; color: #173b57; }
+    .data-table td, .data-table th { vertical-align: middle; }
+    .calc-box {
+      height: 100%;
+      padding: 1rem;
+      border: 1px solid #cfe5f5;
+      border-radius: .65rem;
+      background: #f5fbff;
+      overflow-x: auto;
+    }
+    .calc-label {
+      margin-bottom: .5rem;
+      color: #34627f;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .result-card { border-left: 5px solid #2380bd; background: #e8f5ff; }
+    .warning-card { border-left: 5px solid #e0a126; background: #fff8e7; }
+    .doi-link { overflow-wrap: anywhere; }
+    body[data-bs-theme="dark"] { background: #161d24; }
+    body[data-bs-theme="dark"] .info-card { border-color: #394b5a; }
+    body[data-bs-theme="dark"] .info-card-title { background: #20394c; color: #d9efff; }
+    body[data-bs-theme="dark"] .data-table th { background: #20394c; color: #d9efff; }
+    body[data-bs-theme="dark"] .calc-box { background: #202a33; border-color: #394b5a; }
+    body[data-bs-theme="dark"] .calc-label { color: #a9d8f5; }
+    body[data-bs-theme="dark"] .result-card { background: #1c3445; }
+    body[data-bs-theme="dark"] .warning-card { background: #3a3220; }
+    body[data-bs-theme="dark"] .dropdown-menu { background: #2c2c2c; border-color: #444; }
+    body[data-bs-theme="dark"] .dropdown-item { color: #f8f9fa; }
+    body[data-bs-theme="dark"] .dropdown-item:hover,
+    body[data-bs-theme="dark"] .dropdown-item:focus { background: #3c3c3c; color: #fff; }
+    #themeToggle { border: 0; background: transparent; color: inherit; font-size: 1.3rem; }
+    .navbar-toggler { border: 0; }
+    @media (max-width: 576px) { .logo { width: 30px; height: 30px; } }
+    @media (min-width: 992px) { .logo { width: 50px; height: 50px; } }
+  </style>
 </head>
-<body>
+<body data-bs-theme="light">
+  <nav class="navbar navbar-expand-lg navbar-light shadow sticky-top bg-body">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="https://njiangpompeu.github.io/">
+        <img src="../logo.png" alt="Logo de Ningning" class="logo rounded-circle me-2">
+        <span class="fw-bold">Web de Ningning</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Obre el menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-diagram-project me-1"></i> Primer trimestre
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="proj1Dropdown">
+              <li><a class="dropdown-item" href="https://njiangpompeu.github.io/ia"><i class="fa-solid fa-code me-1"></i> Comparem fonts d'informació</a></li>
+              <li><a class="dropdown-item" href="https://njiangpompeu.github.io/t/"><i class="fa-solid fa-database me-1"></i> Analitzem amb la t de Student</a></li>
+            </ul>
+          </li>
+        </ul>
+        <button id="themeToggle" class="ms-2" type="button" aria-label="Canvia el tema">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
 
-<h1>Estudi del meló ecològic i convencional</h1>
+  <main class="container py-5">
+    <h1 class="display-5 fw-bold mb-4">Estudi del meló ecològic i convencional</h1>
 
-<div class="box nota">
-  <strong>Context.</strong> Jo Ningning he trobat un article científic en <em>Google Acadèmic</em> que compara el contingut de
-  <strong>compostos fenòlics totals (mg GAE/g d'extracte)</strong> en melons ecològics vs. convencionals. L'article dóna
-  <strong>mitjana</strong>, <strong>desviació estàndard (SD)</strong> i <strong>mida de mostra (n)</strong>
-  per a cada grup. Pots veure les dades de l'article en la seguent captura de pantalla:
+    <section class="info-card mb-4" aria-labelledby="context-title">
+      <h2 class="info-card-title" id="context-title"><i class="fa-solid fa-circle-info me-2"></i>Context de l'estudi</h2>
+      <div class="info-card-body">
+        <p class="mb-0">Jo, Ningning, he trobat un article científic a <a href="https://scholar.google.com/?hl=ca" target="_blank" rel="noopener noreferrer">Google Acadèmic</a> que estudia els compostos fenòlics totals de la pell del meló. A continuació comparo les dades resumides dels dos grups: mitjana, desviació estàndard (SD) i mida de la mostra (n).</p>
+      </div>
+    </section>
 
-    <p>LLa taula anterior prové de l'article científic que citem en format APA 7 que és molt
-      utilitzat en educació i psicologia perquè va ser creat per l'Associació Americana de
-      Psicòlegs en la seva setena edició. En enginyeria s'utilitza l'estil de cites IEEE que 
-      és de l'institut d'enginyers elèctrics i electrònics. Publicar en una revista de
-      aquestes pot suposar pagar 3.000$, hi ha algunes revistes gratuïtes i algunes revistes híbrides 
-      que pots decidir pagar o no pagar. Si pagues tothom té accés a la revista només al teu article 
-      concret i si no ho fas les persones han de pagar per veure't:</p>
-  <li class="mb-3">Ganji, S. M., Singh, H., &amp; Friedman, M. (2019). Phenolic content and antioxidant 
-    activity of extracts of 12 melon (<em>Cucumis melo</em>) peel powders prepared from commercial melons.
-    <em>Journal of Food Science, 84</em>(7), 1943–1948. <a href="https://doi.org/10.1111/1750-3841.14666">https://doi.org/10.1111/1750-3841.14666</a></li>
-          <li class="mb-3">Song, S. W., Lehne, P., Le, J. G., Ge, T. D., &amp; Huang, D. F. (2010). Yield, fruit quality and nitrogen uptake of organically 
-            çand conventionally grown muskmelon with different inputs of nitrogen, phosphorus, and potassium. <em>Journal of Plant Nutrition, 33</em>(1), 
-            130–141. <a href="https://doi.org/10.1080/01904160903394622">https://doi.org/10.1080/01904160903394622</a></li>
-    
-</div>
+    <section class="info-card mb-4" aria-labelledby="data-title">
+      <h2 class="info-card-title" id="data-title"><i class="fa-solid fa-table me-2"></i>1. Dades extretes de l'article</h2>
+      <div class="info-card-body">
+        <p>Contingut de compostos fenòlics totals (mg GAE/g d'extracte):</p>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped text-center data-table mb-0">
+            <thead>
+              <tr><th>Grup</th><th><i>n</i></th><th>Mitjana (x̄)</th><th>SD (s)</th><th>Variància (s²)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Ecològic (A)</td><td>3</td><td>0,90</td><td>0,11</td><td>0,0121</td></tr>
+              <tr><td>Convencional (B)</td><td>3</td><td>1,42</td><td>0,18</td><td>0,0324</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-<!-- ============================================================ -->
-<h2>1. Dades extretes de l'article</h2>
+    <section class="info-card mb-4" aria-labelledby="welch-title">
+      <h2 class="info-card-title" id="welch-title"><i class="fa-solid fa-calculator me-2"></i>2. Càlcul del test t de Welch</h2>
+      <div class="info-card-body">
+        <div class="row g-3">
+          <div class="col-12">
+            <div class="calc-box">
+              <div class="calc-label">Estadístic t</div>
+              \[
+                t = \frac{1{,}42 - 0{,}90}{\sqrt{\dfrac{0{,}0324}{3} + \dfrac{0{,}0121}{3}}}
+                  = \frac{0{,}52}{\sqrt{0{,}0108 + 0{,}0040}}
+                  = \frac{0{,}52}{0{,}1218} \approx 4{,}269
+              \]
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="calc-box">
+              <div class="calc-label">Graus de llibertat de Welch</div>
+              \[
+                df = \frac{(0{,}0108 + 0{,}0040)^2}{\dfrac{0{,}0108^2}{2} + \dfrac{0{,}0040^2}{2}}
+                   = \frac{0{,}0148^2}{0{,}000058 + 0{,}000008}
+                   \approx 3{,}31 \;\to\; 3
+              \]
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<div class="taula-wrap">
-  <table class="resum">
-    <thead>
-      <tr>
-        <th>Grup</th>
-        <th>\(n\)</th>
-        <th>Mitjana \(\bar{x}\)</th>
-        <th>SD \(s\)</th>
-        <th>Variància \(s^2\)</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Ecològic (A)</td>
-        <td>3</td>
-        <td>0,90</td>
-        <td>0,11^2</td>
-        <td>0,0121</td>
-      </tr>
-      <tr>
-        <td>Convencional (B)</td>
-        <td>3</td>
-        <td>1,42</td>
-        <td>0,18^2</td>
-        <td>0,0324</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+    <section class="info-card mb-4" aria-labelledby="comparison-title">
+      <h2 class="info-card-title" id="comparison-title"><i class="fa-solid fa-scale-balanced me-2"></i>3. Comparació amb la taula t (α = 0,05)</h2>
+      <div class="info-card-body">
+        <div class="table-responsive">
+          <table class="table table-bordered text-center align-middle mb-0">
+            <thead class="table-primary">
+              <tr><th>Tipus de contrast</th><th>Valor crític (t<sub>crit</sub>)</th><th>Comparació</th><th>Decisió</th></tr>
+            </thead>
+            <tbody>
+              <tr class="table-info">
+                <td><strong>Bilateral</strong><br><small>(α/2 = 0,025; df = 3)</small></td>
+                <td>3,182</td><td>\(4{,}269 > 3{,}182\)</td><td><strong>Rebutgem H₀</strong></td>
+              </tr>
+              <tr class="table-info">
+                <td><strong>Unilateral</strong><br><small>(α = 0,05; df = 3)</small></td>
+                <td>2,353</td><td>\(4{,}269 > 2{,}353\)</td><td><strong>Rebutgem H₀</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-<!-- ============================================================ -->
-<h2>2. Càlcul del test t de Welch</h2>
+    <section class="info-card mb-4" aria-labelledby="conclusion-title">
+      <h2 class="info-card-title" id="conclusion-title"><i class="fa-solid fa-lightbulb me-2"></i>4. Conclusió unilateral</h2>
+      <div class="info-card-body">
+        <p>Si <strong>abans de veure les dades</strong> haguéssim formulat la hipòtesi direccional \(H_1: \mu_{conv} > \mu_{eco}\), amb un contrast unilateral (α = 0,05), \(t = 4{,}269\) també supera el valor crític \(t_{0{,}05}(3) = 2{,}353\).</p>
+        <p class="mb-0">Conclouríem que, en aquestes dades, el meló convencional té significativament més compostos fenòlics totals que l'ecològic.</p>
+      </div>
+    </section>
 
-<div class="calc">
-  <div class="et">Estadístic t</div>
-  \[
-    t = \frac{1{,}42 - 0{,}90}{\sqrt{\dfrac{0{,}0324}{3} + \dfrac{0{,}0121}{3}}}
-      = \frac{0{,}52}{\sqrt{0{,}0108+ 0{,}0040}}
-      = \frac{0{,}52}{0{,}1218} \approx 4{,}269
-  \]
-</div>
+    <section class="info-card warning-card mb-4" aria-labelledby="lesson-title">
+      <h2 class="info-card-title" id="lesson-title"><i class="fa-solid fa-triangle-exclamation me-2"></i>5. Lliçó didàctica</h2>
+      <div class="info-card-body">
+        <ul class="mb-0">
+          <li><strong>Bilateral:</strong> reparteix α entre les dues cues i exigeix un valor crític més alt (3,182).</li>
+          <li><strong>Unilateral:</strong> pot tenir més potència (valor crític 2,353), però només és vàlid si la direcció s'ha decidit abans de mirar les dades; no s'ha de triar després.</li>
+          <li>En aquest exemple, tots dos contrastos porten a rebutjar H₀.</li>
+        </ul>
+      </div>
+    </section>
 
-<div class="calc">
-  <div class="et">Graus de llibertat de Welch</div>
-  \[
-    df = \frac{(0{,}0108+ 0{,}0040)^2}{\dfrac{0{,}0108^2}{2} + \dfrac{0{,}0040^2}{2}}
-       = \frac{0{,}0148^2}{0{,}000058  + 0{,}000008}
-       \approx 3{,}31 \;\to\; 3
-  \]
-</div>
+    <section class="info-card result-card mb-4" aria-label="Resum dels resultats">
+      <div class="info-card-body">
+        <strong><i class="fa-solid fa-circle-check me-2"></i>Resum:</strong>
+        Amb les dades del meló (t = 4,269; df = 3), els contrastos bilateral (4,269 &gt; 3,182) i unilateral (4,269 &gt; 2,353) són significatius. En tots dos casos es rebutja H₀.
+      </div>
+    </section>
 
-<!-- ============================================================ -->
-<h2>3. Comparació amb la taula t (α = 0,05)</h2>
+    <section class="info-card" aria-labelledby="references-title">
+      <h2 class="info-card-title" id="references-title"><i class="fa-solid fa-book me-2"></i>Referències i DOI</h2>
+      <div class="info-card-body">
+        <p>Les referències s'escriuen en format APA 7. El DOI és un identificador persistent que enllaça directament amb l'article.</p>
+        <ol class="mb-0">
+          <li class="mb-3">
+            Ganji, S. M., Singh, H., &amp; Friedman, M. (2019). Phenolic content and antioxidant activity of extracts of 12 melon (<em>Cucumis melo</em>) peel powders prepared from commercial melons. <em>Journal of Food Science, 84</em>(7), 1943–1948.<br>
+            <strong>DOI:</strong> <a class="doi-link" href="https://doi.org/10.1111/1750-3841.14666" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/1750-3841.14666</a>
+          </li>
+          <li>
+            Song, S. W., Lehne, P., Le, J. G., Ge, T. D., &amp; Huang, D. F. (2010). Yield, fruit quality and nitrogen uptake of organically and conventionally grown muskmelon with different inputs of nitrogen, phosphorus, and potassium. <em>Journal of Plant Nutrition, 33</em>(1), 130–141.<br>
+            <strong>DOI:</strong> <a class="doi-link" href="https://doi.org/10.1080/01904160903394622" target="_blank" rel="noopener noreferrer">https://doi.org/10.1080/01904160903394622</a>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
 
-<div class="taula-wrap">
-  <table class="comparacio">
-    <thead>
-      <tr>
-        <th>Tipus de contrast</th>
-        <th>Valor crític \(t_{crit}\)</th>
-        <th>Comparació</th>
-        <th>Decisió</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr class="bil">
-         <td><strong>Bilateral</strong><br><span style="font-size:.8rem">(α/2 = 0,025, df = 3)</span></td>
-        <td>3,182</td>
-        <td>\(4{,}269 > 3{,}182\)</td>
-        <td class="ok">✅ Rebutgem H₀</td>
-      </tr>
-      <tr class="uni">
-       <td><strong>Unilateral</strong><br><span style="font-size:.8rem">(α = 0,05, df = 3)</span></td>
-        <td>2,353</td>
-        <td>\(4{,}269 > 2{,}353\)</td>
-        <td class="ok">✅ Rebutgem H₀</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<!-- ============================================================ -->
-       <h4>Conclusió unilateral</h4>
-    <p>
-      Si <strong>abans de veure les dades</strong> haguéssim formulat la hipòtesi direccional
-      \(H_1: \mu_{conv} > \mu_{eco}\) (plantejant que el meló convencional té un contingut més alt), amb un contrast <strong>unilateral</strong> (\(\alpha = 0{,}05\)),
-      \(t = 4{,}269\) <strong>també supera</strong> clarament el valor crític \(t_{0{,}05}(3) = 2{,}353\).
-    </p>
-    <p>
-      Conclouríem igualment que el meló cantalup convencional té <strong>significativament més compostos fenòlics totals</strong>
-      que l'ecològic.
-    </p>
-  </div>
-</div>
-
-<!-- ============================================================ -->
-<h2>5. Lliçó didàctica</h2>
-
-<div class="box avís">
-  <strong>⚠️ La diferència entre el contrast bilateral i l'unilateral segons la força de les dades:</strong>
-  <ul style="margin:.5rem 0 0">
-    <li><strong>Bilateral</strong> → més conservador, reparteix \(\alpha\) entre les dues cues i exigeix un valor crític més alt (\(3{,}182\)).</li>
-    <li><strong>Unilateral</strong> → més potent (\(2{,}353\)), però <strong>només és vàlid si la direcció s'havia decidit abans de mirar les dades</strong>; triar-lo <em>després</em> és mala praxi.</li>
-    <li>En el nostre estudi del meló, com que la diferència és molt marcada (\(t = 4{,}269\)), <strong>tots dos contrastos porten a rebutjar \(H_0\)</strong>.</li>
-  </ul>
-</div>
-
-<div class="box result">
-  <strong>Resum en una línia:</strong> Amb les nostres dades del meló (\(t = 4{,}269\), df = 3):
-  bilateral (\(4{,}269 > 3{,}182\)) → <strong>significatiu</strong>; unilateral (\(4{,}269 > 2{,}353\)) → <strong>significatiu</strong>.
-  En tots dos casos es rebutja \(H_0\).
-</div>
-
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = themeToggle.querySelector('i');
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.body.getAttribute('data-bs-theme') === 'dark';
+      document.body.setAttribute('data-bs-theme', isDark ? 'light' : 'dark');
+      themeIcon.classList.toggle('fa-moon', isDark);
+      themeIcon.classList.toggle('fa-sun', !isDark);
+    });
+  </script>
 </body>
 </html>
