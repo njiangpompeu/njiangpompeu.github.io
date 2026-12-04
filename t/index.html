@@ -14,62 +14,115 @@
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
   <style>
-    body { background: #f2f8fc; }
+    :root {
+      --melon-green: #567b55;
+      --melon-light: #edf3e9;
+      --melon-cream: #fbfaf5;
+      --melon-orange: #d98b55;
+      --ink: #303832;
+      --muted-border: #e4e6dc;
+    }
+
+    body {
+      background: var(--melon-cream);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+
     .logo { width: 40px; height: 40px; object-fit: cover; }
+    .navbar { border-bottom: 1px solid var(--muted-border); }
+    main.container { max-width: 1050px; }
+
+    main h1 {
+      color: #35553c;
+      line-height: 1.2;
+      padding-bottom: .8rem;
+      border-bottom: 3px solid #dce8d5;
+    }
+
     .info-card {
       height: 100%;
       overflow: hidden;
-      border: 1px solid rgba(13, 110, 253, .15);
-      border-radius: .75rem;
-      background-color: var(--bs-tertiary-bg);
-      box-shadow: 0 .125rem .35rem rgba(20, 65, 100, .07);
+      border: 1px solid var(--muted-border);
+      border-radius: .6rem;
+      background-color: #fff;
+      box-shadow: 0 3px 12px rgba(48, 56, 50, .045);
     }
+
     .info-card-title {
       margin: 0;
-      padding: .9rem 1.25rem;
-      background-color: #d9efff;
-      color: #173b57;
-      font-size: 1.2rem;
+      padding: .85rem 1.2rem;
+      background-color: var(--melon-light);
+      color: #35553c;
+      font-size: 1.15rem;
       font-weight: 700;
+      line-height: 1.45;
     }
+
+    .info-card-title i { color: var(--melon-green); }
     .info-card-body { padding: 1.25rem; }
-    .data-table th { background: #d9efff; color: #173b57; }
+
+    .info-card-body a {
+      color: #416d50;
+      text-underline-offset: 3px;
+    }
+
+    .info-card-body a:hover { color: #294733; }
+
+    .data-table th { background: var(--melon-light); color: #35553c; }
     .data-table td, .data-table th { vertical-align: middle; }
+    .table > :not(caption) > * > * { padding: .7rem; }
+
     .calc-box {
       height: 100%;
       padding: 1rem;
-      border: 1px solid #cfe5f5;
-      border-radius: .65rem;
-      background: #f5fbff;
+      border: 1px solid #e1e7db;
+      border-radius: .5rem;
+      background: #fafbf8;
       overflow-x: auto;
     }
+
     .calc-label {
       margin-bottom: .5rem;
-      color: #34627f;
+      color: var(--melon-green);
       font-size: .8rem;
       font-weight: 700;
       letter-spacing: .04em;
       text-transform: uppercase;
     }
-    .result-card { border-left: 5px solid #2380bd; background: #e8f5ff; }
-    .warning-card { border-left: 5px solid #e0a126; background: #fff8e7; }
+
+    .result-card { border-left: 5px solid var(--melon-green); background: #f0f5ec; }
+    .warning-card { border-left: 5px solid var(--melon-orange); background: #fff9f1; }
     .doi-link { overflow-wrap: anywhere; }
-    body[data-bs-theme="dark"] { background: #161d24; }
-    body[data-bs-theme="dark"] .info-card { border-color: #394b5a; }
-    body[data-bs-theme="dark"] .info-card-title { background: #20394c; color: #d9efff; }
-    body[data-bs-theme="dark"] .data-table th { background: #20394c; color: #d9efff; }
-    body[data-bs-theme="dark"] .calc-box { background: #202a33; border-color: #394b5a; }
-    body[data-bs-theme="dark"] .calc-label { color: #a9d8f5; }
-    body[data-bs-theme="dark"] .result-card { background: #1c3445; }
-    body[data-bs-theme="dark"] .warning-card { background: #3a3220; }
-    body[data-bs-theme="dark"] .dropdown-menu { background: #2c2c2c; border-color: #444; }
-    body[data-bs-theme="dark"] .dropdown-item { color: #f8f9fa; }
-    body[data-bs-theme="dark"] .dropdown-item:hover,
-    body[data-bs-theme="dark"] .dropdown-item:focus { background: #3c3c3c; color: #fff; }
     #themeToggle { border: 0; background: transparent; color: inherit; font-size: 1.3rem; }
     .navbar-toggler { border: 0; }
-    @media (max-width: 576px) { .logo { width: 30px; height: 30px; } }
-    @media (min-width: 992px) { .logo { width: 50px; height: 50px; } }
+
+    body[data-bs-theme="dark"] { background: #1d2420; color: #e8ece8; }
+    body[data-bs-theme="dark"] .info-card { border-color: #3d4940; background-color: #252e28; }
+    body[data-bs-theme="dark"] .info-card-title,
+    body[data-bs-theme="dark"] .data-table th { background: #304337; color: #e6efe4; }
+    body[data-bs-theme="dark"] main h1 { color: #e6efe4; border-bottom-color: #3d4940; }
+    body[data-bs-theme="dark"] .calc-box { background: #202923; border-color: #3d4940; }
+    body[data-bs-theme="dark"] .calc-label { color: #b7d1b3; }
+    body[data-bs-theme="dark"] .result-card { background: #26382b; }
+    body[data-bs-theme="dark"] .warning-card { background: #3a3227; }
+    body[data-bs-theme="dark"] .info-card-body a { color: #b7d1b3; }
+    body[data-bs-theme="dark"] .dropdown-menu { background: #2c332e; border-color: #444c46; }
+    body[data-bs-theme="dark"] .dropdown-item { color: #f1f3f1; }
+    body[data-bs-theme="dark"] .dropdown-item:hover,
+    body[data-bs-theme="dark"] .dropdown-item:focus { background: #3a443d; color: #fff; }
+
+    @media (max-width: 576px) {
+      .logo { width: 30px; height: 30px; }
+      main.container { padding-top: 2rem !important; }
+      .info-card-title { font-size: 1.05rem; }
+      .info-card-body { padding: 1rem; }
+    }
+
+    @media (min-width: 992px) {
+      .logo { width: 50px; height: 50px; }
+    }
   </style>
 </head>
 <body data-bs-theme="light">
@@ -107,7 +160,7 @@
     <section class="info-card mb-4" aria-labelledby="context-title">
       <h2 class="info-card-title" id="context-title"><i class="fa-solid fa-circle-info me-2"></i>Context de l'estudi</h2>
       <div class="info-card-body">
-        <p class="mb-0">Jo, Ningning, he trobat un article científic a <a href="https://scholar.google.com/?hl=ca" target="_blank" rel="noopener noreferrer">Google Acadèmic</a> que estudia els compostos fenòlics totals de la pell del meló. A continuació comparo les dades resumides dels dos grups: mitjana, desviació estàndard (SD) i mida de la mostra (n).</p>
+        <p class="mb-0">Jo, Ningning, he trobat un article científic a <a href="https://scholar.google.com/?hl=ca" target="_blank" rel="noopener noreferrer">Google Acadèmic</a> que estudia els compostos fenòlics totals de la pell del meló. A continuació comparo les dades resumides dels dos grups: mitjana, desviació estàndard (SD) i mida de la mostra (\u001cn\u001c).</p>
       </div>
     </section>
 
