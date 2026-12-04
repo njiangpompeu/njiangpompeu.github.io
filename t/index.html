@@ -217,26 +217,40 @@ window.MathJax = {
         </tbody>
       </table>
     </div>
+<h2>2. Càlcul del test t de Welch</h2>
 
-    <h2>2. Càlcul del test t de Welch</h2>
+<div class="calc">
+  <div class="et">Estadístic t</div>
+  <div class="formula">
+    \[
+    \begin{aligned}
+    t
+    &= \frac{1{,}42 - 0{,}90}
+    {\sqrt{\dfrac{0{,}0324}{3} + \dfrac{0{,}0121}{3}}} \\[6pt]
+    &= \frac{0{,}52}
+    {\sqrt{0{,}0108 + 0{,}00403}} \\[6pt]
+    &= \frac{0{,}52}{0{,}12179}
+    \approx 4{,}269
+    \end{aligned}
+    \]
+  </div>
+</div>
 
-    <div class="calc">
-      <div class="et">Estadístic t</div>
-       t = \frac{1{,}42 - 0{,}90}{\sqrt{\dfrac{0{,}0324}{3} + \dfrac{0{,}0121}{3}}}
-                  = \frac{0{,}52}{\sqrt{0{,}0108 + 0{,}0040}}
-                  = \frac{0{,}52}{0{,}1218} \approx 4{,}269
-              \]
-            </div>
-
-    <div class="calc">
-      <div class="et">Graus de llibertat de Welch</div>
-      \[
-        df = \frac{(0{,}0108 + 0{,}0040)^2}{\dfrac{0{,}0108^2}{2} + \dfrac{0{,}0040^2}{2}}
-           = \frac{0{,}0148^2}{0{,}000058 + 0{,}000008}
-           \approx 3{,}31 \;\to\; 3
-      \]
-    </div>
-
+<div class="calc">
+  <div class="et">Graus de llibertat de Welch</div>
+  <div class="formula">
+    \[
+    \begin{aligned}
+    df
+    &= \frac{(0{,}0108 + 0{,}00403)^2}
+    {\dfrac{0{,}0108^2}{2} + \dfrac{0{,}00403^2}{2}} \\[6pt]
+    &= \frac{0{,}01483^2}
+    {0{,}00005832 + 0{,}00000813} \\[6pt]
+    &\approx 3{,}31 \;\longrightarrow\; 3
+    \end{aligned}
+    \]
+  </div>
+</div>
     <h2>3. Comparació amb la taula t (α = 0,05)</h2>
 
     <div class="taula-wrap">
