@@ -12,7 +12,7 @@ window.MathJax = {
 };
 </script>
 <script id="MathJax-script" async
-  src="https://jsdelivr.net"></script>
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 
 <style>
   :root {
@@ -40,6 +40,7 @@ window.MathJax = {
   }
   h1 { color: var(--verd-fosc); border-bottom: 3px solid var(--verd); padding-bottom: .3rem; font-size: 1.4rem; }
   h2 { color: var(--verd); margin-top: 1.8rem; font-size: 1.15rem; border-left: 4px solid var(--verd); padding-left: .6rem; }
+  h2.calcul-titol { color: #176b36; background: #e8f5e9; border-left-color: #388e3c; padding: .8rem 1rem; border-radius: 6px; }
   h3 { color: var(--verd-fosc); font-size: 1.02rem; margin-top: 1.2rem; }
 
   .box {
@@ -109,21 +110,23 @@ window.MathJax = {
   .no { color: #0d47a1; font-weight: 700; }
 
   .calc {
-    background: #fff;
-    border: 1px solid #bbdefb;
-    border-radius: 8px;
-    padding: .8rem 1rem;
-    margin: .8rem 0;
+    background: #f8fbf8;
+    border: 1px solid #d5e5d7;
+    border-radius: 9px;
+    padding: 1.2rem 1.25rem;
+    margin: 1rem 0;
     overflow-x: auto;
+    box-shadow: 0 2px 6px rgba(30, 80, 40, .06);
   }
   .calc .et {
     font-size: .8rem;
     text-transform: uppercase;
     letter-spacing: .5px;
-    color: #607d8b;
+    color: #607d6b;
     font-weight: 700;
-    margin-bottom: .3rem;
+    margin-bottom: .5rem;
   }
+  .calc mjx-container[display="true"] { text-align: center !important; }
 
   .dues-cols {
     display: grid;
@@ -218,23 +221,23 @@ window.MathJax = {
       </table>
     </div>
 
-    <h2>2. Càlcul del test t de Welch</h2>
+    <h2 class="calcul-titol">2. Càlcul del test t de Welch</h2>
 
     <div class="calc">
-      <div class="et">Estadístic t de Welch</div>
+      <div class="et">Estadístic t</div>
       \[
       t =
-      \frac{\bar{x}_A-\bar{x}_B}
-           {\sqrt{\dfrac{s_A^2}{n_A}+\dfrac{s_B^2}{n_B}}}
+      \frac{\bar{x}_{conv}-\bar{x}_{eco}}
+           {\sqrt{\dfrac{s_{conv}^2}{n_{conv}}+\dfrac{s_{eco}^2}{n_{eco}}}}
       =
-      \frac{0{,}90-1{,}42}
-           {\sqrt{\dfrac{0{,}11^2}{3}+\dfrac{0{,}18^2}{3}}}
+      \frac{1{,}42-0{,}90}
+           {\sqrt{\dfrac{0{,}18^2}{3}+\dfrac{0{,}11^2}{3}}}
       =
-      \frac{-0{,}52}
-           {\sqrt{0{,}004033+0{,}010800}}
+      \frac{0{,}52}
+           {\sqrt{0{,}010800+0{,}004033}}
       =
-      \frac{-0{,}52}{0{,}121800}
-      \approx -4{,}269
+      \frac{0{,}52}{0{,}1218}
+      \approx 4{,}269
       \]
     </div>
 
@@ -243,25 +246,18 @@ window.MathJax = {
       \[
       df =
       \frac{
-        \left(\dfrac{s_A^2}{n_A}+\dfrac{s_B^2}{n_B}\right)^2
+        \left(\dfrac{s_{conv}^2}{n_{conv}}+\dfrac{s_{eco}^2}{n_{eco}}\right)^2
       }{
-        \dfrac{\left(\dfrac{s_A^2}{n_A}\right)^2}{n_A-1}
+        \dfrac{\left(\dfrac{s_{conv}^2}{n_{conv}}\right)^2}{n_{conv}-1}
         +
-        \dfrac{\left(\dfrac{s_B^2}{n_B}\right)^2}{n_B-1}
+        \dfrac{\left(\dfrac{s_{eco}^2}{n_{eco}}\right)^2}{n_{eco}-1}
       }
       =
-      \frac{
-        (0{,}004033+0{,}010800)^2
-      }{
-        \dfrac{0{,}004033^2}{2}
-        +
-        \dfrac{0{,}010800^2}{2}
-      }
+      \frac{(0{,}010800+0{,}004033)^2}
+           {\dfrac{0{,}010800^2}{2}+\dfrac{0{,}004033^2}{2}}
       =
-      \frac{0{,}000220015}
-           {0{,}000008132+0{,}000058320}
-      \approx
-      3{,}31
+      \frac{0{,}000220}{0{,}000058320+0{,}000008132}
+      \approx 3{,}31
       \approx 3
       \]
     </div>
