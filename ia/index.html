@@ -47,8 +47,29 @@
       font-weight: 700;
     }
     .info-card-body { padding: 1.25rem; }
+
+    /* Separació i mida de les captures */
+    .captures-section {
+      margin-bottom: 2.5rem;
+    }
+    .chatgpt-section {
+      margin-top: 2.5rem;
+    }
+    .captures-section .img-fluid,
+    .chatgpt-section .img-fluid {
+      width: 70%;
+      max-width: 700px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
     @media (max-width: 576px) {
       .logo { width: 30px; height: 30px; }
+      .captures-section .img-fluid,
+      .chatgpt-section .img-fluid {
+        width: 90%;
+      }
     }
     @media (min-width: 992px) {
       .logo { width: 50px; height: 50px; }
@@ -131,62 +152,67 @@
 
     <section class="info-card mb-4" aria-labelledby="apa-title">
       <h2 class="info-card-title" id="apa-title">Què és el format APA 7?</h2>
-     <div class="info-card-body">
-  <p>APA 7 vol dir Associació Americana de Psicologia, setena edició. És un sistema per citar articles científics. La referència s’escriu seguint aquest ordre:</p>
-  <ol class="mb-0">
-    <li>Els cognoms dels autors i la inicial del nom.</li>
-    <li>L’any de publicació entre parèntesis.</li>
-    <li>El títol de l’article i el nom de la revista.</li>
-    <li>El volum de la revista i les pàgines inicial i final.</li>
-  </ol>
-</div>
+      <div class="info-card-body">
+        <p>APA 7 vol dir Associació Americana de Psicologia, setena edició. És un sistema per citar articles científics. La referència s’escriu seguint aquest ordre:</p>
+        <ol class="mb-0">
+          <li>Els cognoms dels autors i la inicial del nom.</li>
+          <li>L’any de publicació entre parèntesis.</li>
+          <li>El títol de l’article i el nom de la revista.</li>
+          <li>El volum de la revista i les pàgines inicial i final.</li>
+        </ol>
+      </div>
     </section>
 
-    <section class="info-card" aria-labelledby="referencies-title">
+    <section class="info-card mb-4" aria-labelledby="referencies-title">
       <h2 class="info-card-title" id="referencies-title">Articles científics consultats</h2>
       <div class="info-card-body">
         <ol class="mb-0">
           <li class="mb-3">Ganji, S. M., Singh, H., &amp; Friedman, M. (2019). Phenolic content and antioxidant activity of extracts of 12 melon (<em>Cucumis melo</em>) peel powders prepared from commercial melons. <em>Journal of Food Science, 84</em>(7), 1943–1948. <a href="https://doi.org/10.1111/1750-3841.14666">https://doi.org/10.1111/1750-3841.14666</a></li>
-          <li class="mb-3">Song, S. W., Lehne, P., Le, J. G., Ge, T. D., &amp; Huang, D. F. (2010). Yield, fruit quality and nitrogen uptake of organically and conventionally grown muskmelon with different inputs of nitrogen, phosphorus, and potassium. <em>Journal of Plant Nutrition, 33</em>(1), 130–141. <a href="https://doi.org/10.1080/01904160903394622">https://doi.org/10.1080/01904160903394622</a></li>
+          <li class="mb-3">Song, S. W., Lehne, P., Le, J. G., Ge, T. D., &amp; Huang, D. F. (2010). Yield, fruit quality and nitrogen uptake of organically and conventionally grown muskmelon with different inputs of nitrogen, phosphorus, and potassium. <em>Journal of Plant Nutrition, 33</em>(1), 130–141. <a href="https://doi.org/10.1080/01904160903494622">https://doi.org/10.1080/01904160903494622</a></li>
           <li>Çürük, S., Sermenli, T., Mavi, K., &amp; Evrendilek, F. (2004). Yield and fruit quality of watermelon (<em>Citrullus lanatus</em> (Thumb.) Matsum. &amp; Nakai.) and melon (<em>Cucumis melo</em> L.) under protected organic and conventional farming systems in a Mediterranean region of Turkey. <em>Biological Agriculture &amp; Horticulture, 22</em>(2), 173–183. <a href="https://doi.org/10.1080/01448765.2004.9754999">https://doi.org/10.1080/01448765.2004.9754999</a></li>
         </ol>
       </div>
-   <section class="info-card mb-4" aria-labelledby="captures-title">
-  <h2 class="info-card-title" id="captures-title">Captures de Google Acadèmic</h2>
-  <div class="info-card-body">
-    <figure class="mb-4">
-      <img src="Taula1.png.png"
-           alt="Taula 1"
-           class="img-fluid rounded w-100">
-    </figure>
+    </section>
 
-    <figure class="mb-4">
-      <img src="Taula2%20(Google%20Acad%C3%A8mic).png"
-           alt="Captura de pantalla de la taula 2"
-           class="img-fluid rounded w-100">
-      <figcaption class="text-muted mt-2">Taula 2 — Google Acadèmic</figcaption>
-    </figure>
+    <section class="info-card captures-section" aria-labelledby="captures-title">
+      <h2 class="info-card-title" id="captures-title">Captures de Google Acadèmic</h2>
+      <div class="info-card-body">
+        <figure class="mb-4">
+          <img src="Taula1.png.png"
+               alt="Taula 1"
+               class="img-fluid rounded">
+          <figcaption class="text-muted mt-2">Taula 1</figcaption>
+        </figure>
 
-    <figure class="mb-0">
-      <img src="Taula3%20(Google%20Acad%C3%A8mic).png"
-           alt="Captura de pantalla de la taula 3"
-           class="img-fluid rounded w-100">
-      <figcaption class="text-muted mt-2">Taula 3 — Google Acadèmic</figcaption>
-    </figure>
-  </div>
-</section>
+        <figure class="mb-4">
+          <img src="Taula2%20(Google%20Acad%C3%A8mic).png"
+               alt="Captura de pantalla de la taula 2"
+               class="img-fluid rounded">
+          <figcaption class="text-muted mt-2">Taula 2 — Google Acadèmic</figcaption>
+        </figure>
 
-<section class="info-card mb-4" aria-labelledby="chatgpt-title">
-  <h2 class="info-card-title" id="chatgpt-title">Converses amb ChatGPT</h2>
-  <div class="info-card-body">
-    <figure class="mb-0">
-      <img src="Taula4%20(Google%20Acad%C3%A8mic).png"
-           alt="Captura de pantalla de la taula 4"
-           class="img-fluid rounded w-100">
-      <figcaption class="text-muted mt-2">Taula 4 — Google Acadèmic</figcaption>
-    </figure>
-  </div>
-</section>
+        <figure class="mb-0">
+          <img src="Taula3%20(Google%20Acad%C3%A8mic).png"
+               alt="Captura de pantalla de la taula 3"
+               class="img-fluid rounded">
+          <figcaption class="text-muted mt-2">Taula 3 — Google Acadèmic</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="info-card chatgpt-section" aria-labelledby="chatgpt-title">
+      <h2 class="info-card-title" id="chatgpt-title">Converses amb ChatGPT</h2>
+      <div class="info-card-body">
+        <figure class="mb-0">
+          <img src="Taula4%20(Google%20Acad%C3%A8mic).png"
+               alt="Captura de pantalla de la taula 4"
+               class="img-fluid rounded">
+          <figcaption class="text-muted mt-2">Taula 4 — Google Acadèmic</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     const themeToggle = document.getElementById('themeToggle');
